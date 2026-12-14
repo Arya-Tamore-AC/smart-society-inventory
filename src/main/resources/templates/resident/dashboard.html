@@ -10,18 +10,7 @@
 
     <div class="layout">
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <h2 class="logo">Smart Society</h2>
-            <nav>
-                <a th:href="@{/resident/dashboard}" class="active">Dashboard</a>
-                <a th:href="@{/resident/profile}">My Profile</a>
-                <a th:href="@{/resident/maintenance}">Maintenance</a>
-                <a th:href="@{/resident/complaints}">Complaints</a>
-                <a th:href="@{/resident/visitors}">Visitors</a>
-                <a th:href="@{/resident/notices}">Notices</a>
-                <a th:href="@{/logout}" class="logout">Logout</a>
-            </nav>
-        </aside>
+      <div th:replace="~{resident/fragments/sidebar :: sidebar('dashboard')}"></div>
 
         <!-- MAIN CONTENT -->
         <main class="main-content">

@@ -10,18 +10,7 @@
 
     <div class="layout">
         <!-- SIDEBAR -->
-        <aside class="sidebar">
-            <h2 class="logo">Smart Society</h2>
-            <nav>
-                <a th:href="@{/resident/dashboard}">Dashboard</a>
-                <a th:href="@{/resident/profile}" class="active">My Profile</a>
-                <a th:href="@{/resident/maintenance}">Maintenance</a>
-                <a th:href="@{/resident/complaints}">Complaints</a>
-                <a th:href="@{/resident/visitors}">Visitors</a>
-                <a th:href="@{/resident/notices}">Notices</a>
-                <a th:href="@{/logout}" class="logout">Logout</a>
-            </nav>
-        </aside>
+     <div th:replace="~{resident/fragments/sidebar :: sidebar('profile')}"></div>
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
@@ -54,6 +43,8 @@
             <!-- PROFILE FORM CARD -->
             <section class="profile-card">
                 <form th:action="@{/resident/profile/update}" method="post" class="profile-form">
+                    <input type="hidden" name="userId" th:value="${userId}">
+
                     <div class="form-group">
                         <label>Full Name</label>
                         <input type="text" name="fullName" th:value="${fullName}" required>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maintenance Bills</title>
+    <link rel="stylesheet" th:href="@{/css/resident-dashboard.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <!-- SHARED SIDEBAR FRAGMENT -->
+        <div th:replace="~{resident/fragments/sidebar :: sidebar('maintenance')}"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>Maintenance Bills</h2>
+                    <p>View monthly maintenance charges and payment history</p>
+                </div>
+                <span class="badge"
+                      th:text="${occupancy != null} ? 'Flat ' + ${occupancy.flat.flatNumber} : 'No Flat Assigned'">
+                    Flat A-101
+                </span>
+            </header>
+
+            <div th:if="${successMsg}" class="alert-success" th:text="${successMsg}"></div>
+
+            <!-- SUMMARY CARDS -->
+            <section class="cards">
+                <div class="card">
+                    <span class="label">Total Due</span>
+                    <h3 th:text="'₹ ' + ${totalDue}">₹ 0.00</h3>
+                </div>
+                <div class="card">
+                    <span class="label">Pending Bills</span>
+                    <h3 th:text="${pendingCount}">0</h3>
+                </div>
+                <div class="card">
+                    <span class="label">Paid Bills</span>
+                    <h3 th:text="${paidCount}">0</h3>
+                </div>
+            </section>
+
+            <!-- WARNING IF FLAT NOT ASSIGNED YET -->
+            <div class="notice-card" th:if="${occupancy == null}">
+                <p class="empty-msg">No active flat is assigned to your profile yet. Once assigned, your maintenance bills will appear here.</p>
+            </div>
+
+            <!-- EMPTY BILLS MESSAGE -->
+            <div class="notice-card" th:if="${occupancy != null and #lists.isEmpty(bills)}">
+                <p class="empty-msg">No maintenance bills generated for your flat yet.</p>
+            </div>
+
+            <!-- BILLS TABLE -->
+            <section class="profile-card" th:if="${occupancy != null and !#lists.isEmpty(bills)}">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Bill Month</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="bill : ${bills}">
+                            <td th:text="${bill.billMonth}">2026-12</td>
+                            <td th:text="'₹ ' + ${bill.amount}">₹ 2500.00</td>
+                            <td th:text="${#temporals.format(bill.dueDate, 'dd MMM yyyy')}">10 Dec 2026</td>
+                            <td>
+                                <span class="status-pill"
+                                      th:classappend="${bill.status.name() == 'PAID'} ? 'status-paid' : 'status-pending'"
+                                      th:text="${bill.status}">PENDING</span>
+                            </td>
+                            <td>
+                                <form th:if="${bill.status.name() != 'PAID'}"
+                                      th:action="@{/resident/maintenance/pay/{id}(id=${bill.billId})}"
+                                      method="post">
+                                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                    <button type="submit" class="btn-sm">Pay Now</button>
+                                </form>
+                                <span th:if="${bill.status.name() == 'PAID'}" class="paid-text">Paid ✓</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

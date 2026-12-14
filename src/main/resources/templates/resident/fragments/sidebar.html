@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+    <aside class="sidebar" th:fragment="sidebar(activePage)">
+        <h2 class="logo">Smart Society</h2>
+        <nav>
+            <a th:href="@{/resident/dashboard}"
+               th:classappend="${activePage == 'dashboard'} ? 'active'">Dashboard</a>
+
+            <a th:href="@{/resident/profile}"
+               th:classappend="${activePage == 'profile'} ? 'active'">My Profile</a>
+
+            <a th:href="@{/resident/maintenance}"
+               th:classappend="${activePage == 'maintenance'} ? 'active'">Maintenance</a>
+
+            <a th:href="@{/resident/complaints}"
+               th:classappend="${activePage == 'complaints'} ? 'active'">Complaints</a>
+
+            <a th:href="@{/resident/visitors}"
+               th:classappend="${activePage == 'visitors'} ? 'active'">Visitors</a>
+
+            <a th:href="@{/resident/notices}"
+               th:classappend="${activePage == 'notices'} ? 'active'">Notices</a>
+
+            <a th:href="@{/logout}" class="logout">Logout</a>
+        </nav>
+    </aside>
+
+</body>
+</html>

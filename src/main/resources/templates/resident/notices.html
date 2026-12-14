@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Notices</title>
+    <link rel="stylesheet" th:href="@{/css/resident-dashboard.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">Smart Society</h2>
+            <nav>
+                <a th:href="@{/resident/dashboard}">Dashboard</a>
+                <a th:href="@{/resident/profile}">My Profile</a>
+                <a th:href="@{/resident/maintenance}">Maintenance</a>
+                <a th:href="@{/resident/complaints}">Complaints</a>
+                <a th:href="@{/resident/visitors}">Visitors</a>
+                <a th:href="@{/resident/notices}" class="active">Notices</a>
+                <a th:href="@{/logout}" class="logout">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>Society Notices</h2>
+                    <p>Official announcements and updates from society management</p>
+                </div>
+                <span class="badge" th:text="${#lists.size(notices)} + ' Active'">0 Active</span>
+            </header>
+
+            <!-- EMPTY STATE -->
+            <div class="notice-card" th:if="${#lists.isEmpty(notices)}">
+                <p class="empty-msg">No active notices at the moment.</p>
+            </div>
+
+            <!-- NOTICE LIST -->
+            <section class="notice-list" th:if="${!#lists.isEmpty(notices)}">
+                <article class="notice-card" th:each="notice : ${notices}">
+                    <div class="notice-header">
+                        <h3 th:text="${notice.title}">Water Supply Maintenance</h3>
+                        <span class="notice-date"
+                              th:text="${#temporals.format(notice.publishDate, 'dd MMM yyyy, hh:mm a')}">14 Dec 2026</span>
+                    </div>
+
+                    <p class="notice-body" th:text="${notice.description}">
+                        Water supply will remain suspended tomorrow from 10 AM to 2 PM.
+                    </p>
+
+                    <div class="notice-footer">
+                        <span th:text="'Posted by: ' + ${notice.createdBy.username}">Posted by: admin</span>
+                        <span th:if="${notice.expiryDate != null}"
+                              th:text="'Valid till: ' + ${#temporals.format(notice.expiryDate, 'dd MMM yyyy')}">
+                            Valid till: 20 Dec 2026
+                        </span>
+                    </div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>>
