@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resident Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/resident-dashboard.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">Smart Society</h2>
+            <nav>
+                <a th:href="@{/resident/dashboard}" class="active">Dashboard</a>
+                <a th:href="@{/resident/profile}">My Profile</a>
+                <a th:href="@{/resident/maintenance}">Maintenance</a>
+                <a th:href="@{/resident/complaints}">Complaints</a>
+                <a th:href="@{/resident/visitors}">Visitors</a>
+                <a th:href="@{/resident/notices}">Notices</a>
+                <a th:href="@{/logout}" class="logout">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back, <strong th:text="${dashboard.residentName}">Resident</strong></p>
+                </div>
+                <a th:href="@{/resident/profile}" class="badge" style="text-decoration: none;">My Profile</a>
+            </header>
+
+            <!-- 3 SUMMARY CARDS -->
+            <section class="cards">
+                <div class="card">
+                    <span class="label">My Flat</span>
+                    <h3 th:text="${dashboard.flatNumber}">A-101</h3>
+                </div>
+
+                <div class="card">
+                    <span class="label">Open Complaints</span>
+                    <h3 th:text="${dashboard.openComplaints}">0</h3>
+                </div>
+
+                <div class="card">
+                    <span class="label">Latest Notices</span>
+                    <h3 th:text="${dashboard.latestNotices}">0</h3>
+                </div>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="actions">
+                <h3>Quick Actions</h3>
+                <div class="action-grid">
+                    <a th:href="@{/resident/maintenance}" class="action-card">
+                        <div>
+                            <strong>View Maintenance</strong>
+                            <p>Check monthly society maintenance details</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a th:href="@{/resident/complaints/new}" class="action-card">
+                        <div>
+                            <strong>Raise Complaint</strong>
+                            <p>Report an issue or maintenance request</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a th:href="@{/resident/visitors}" class="action-card">
+                        <div>
+                            <strong>Manage Visitors</strong>
+                            <p>Pre-approve or view expected guests</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a th:href="@{/resident/notices}" class="action-card">
+                        <div>
+                            <strong>View Notices</strong>
+                            <p>Read recent announcements from management</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/resident-dashboard.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h2 class="logo">Smart Society</h2>
+            <nav>
+                <a th:href="@{/admin/dashboard}" class="active">Dashboard</a>
+                <a th:href="@{/admin/buildings}">Buildings &amp; Flats</a>
+                <a th:href="@{/admin/residents}">Residents</a>
+                <a th:href="@{/admin/maintenance}">Maintenance Bills</a>
+                <a th:href="@{/admin/complaints}">Complaints</a>
+                <a th:href="@{/admin/notices}">Notices</a>
+                <a th:href="@{/admin/visitors}">Visitors</a>
+                <a th:href="@{/logout}" class="logout">Logout</a>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p>Welcome back, <strong th:text="${dashboard?.adminName} ?: 'Admin'">Admin</strong></p>
+                </div>
+                <span class="badge">Admin</span>
+            </header>
+
+            <!-- 3 SUMMARY CARDS -->
+            <section class="cards">
+                <div class="card">
+                    <span class="label">Total Flats</span>
+                    <h3 th:text="${dashboard?.totalFlats} ?: 0">0</h3>
+                </div>
+
+                <div class="card">
+                    <span class="label">Total Residents</span>
+                    <h3 th:text="${dashboard?.totalResidents} ?: 0">0</h3>
+                </div>
+
+                <div class="card">
+                    <span class="label">Open Complaints</span>
+                    <h3 th:text="${dashboard?.openComplaints} ?: 0">0</h3>
+                </div>
+            </section>
+
+            <!-- QUICK ACTIONS -->
+            <section class="actions">
+                <h3>Quick Actions</h3>
+                <div class="action-grid">
+                    <a th:href="@{/admin/flats}" class="action-card">
+                        <div>
+                            <strong>Manage Flats</strong>
+                            <p>Add or update buildings, floors, and flat occupancy</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a th:href="@{/admin/residents}" class="action-card">
+                        <div>
+                            <strong>Manage Residents</strong>
+                            <p>Register residents and assign them to flats</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a th:href="@{/admin/maintenance}" class="action-card">
+                        <div>
+                            <strong>Generate Maintenance</strong>
+                            <p>Create and track monthly society maintenance bills</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+
+                    <a th:href="@{/admin/notices/new}" class="action-card">
+                        <div>
+                            <strong>Post Notice</strong>
+                            <p>Publish announcements for society residents</p>
+                        </div>
+                        <span class="arrow">&rarr;</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
