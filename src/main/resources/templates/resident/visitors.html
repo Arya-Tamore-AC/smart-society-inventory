@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Logs</title>
+    <link rel="stylesheet" th:href="@{/css/resident-dashboard.css}">
+</head>
+<body>
+
+    <div class="layout">
+        <!-- SHARED SIDEBAR FRAGMENT -->
+        <div th:replace="~{resident/fragments/sidebar :: sidebar('visitors')}"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h2>Visitor Logs</h2>
+                    <p>Track guests and deliveries recorded for your flat</p>
+                </div>
+                <span class="badge"
+                      th:text="${occupancy != null} ? 'Flat ' + ${occupancy.flat.flatNumber} : 'No Flat Assigned'">
+                    Flat A-101
+                </span>
+            </header>
+
+            <!-- SUMMARY CARDS -->
+            <section class="cards">
+                <div class="card">
+                    <span class="label">Total Visitors</span>
+                    <h3 th:text="${#lists.size(visitors)}">0</h3>
+                </div>
+                <div class="card">
+                    <span class="label">Currently Inside</span>
+                    <h3 th:text="${insideCount}">0</h3>
+                </div>
+                <div class="card">
+                    <span class="label">Exited</span>
+                    <h3 th:text="${exitedCount}">0</h3>
+                </div>
+            </section>
+
+            <!-- WARNING IF FLAT NOT ASSIGNED YET -->
+            <div class="notice-card" th:if="${occupancy == null}">
+                <p class="empty-msg">No active flat is assigned to your profile yet. Once assigned, visitor logs for your flat will appear here.</p>
+            </div>
+
+            <!-- EMPTY VISITORS MESSAGE -->
+            <div class="notice-card" th:if="${occupancy != null and #lists.isEmpty(visitors)}">
+                <p class="empty-msg">No visitors recorded for your flat yet.</p>
+            </div>
+
+            <!-- VISITORS TABLE -->
+            <section class="profile-card" th:if="${occupancy != null and !#lists.isEmpty(visitors)}">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Visitor Name</th>
+                            <th>Mobile</th>
+                            <th>Purpose</th>
+                            <th>Vehicle</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="v : ${visitors}">
+                            <td th:text="${v.visitorName}">Rahul Sharma</td>
+                            <td th:text="${v.mobile}">9876543210</td>
+                            <td th:text="${v.purpose}">Delivery</td>
+                            <td th:text="${v.vehicleNumber != null and !#strings.isEmpty(v.vehicleNumber)} ? ${v.vehicleNumber} : '-'">-</td>
+                            <td th:text="${#temporals.format(v.entryTime, 'dd MMM yyyy, hh:mm a')}">15 Dec 2026, 10:15 AM</td>
+                            <td th:text="${v.exitTime != null} ? ${#temporals.format(v.exitTime, 'dd MMM yyyy, hh:mm a')} : '-'">-</td>
+                            <td>
+                                <span class="status-pill"
+                                      th:classappend="${v.exitTime == null} ? 'status-pending' : 'status-paid'"
+                                      th:text="${v.exitTime == null} ? 'INSIDE' : 'EXITED'">INSIDE</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
